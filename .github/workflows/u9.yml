@@ -1,0 +1,18 @@
+name: PAXCORE4 U9 reference demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: sha256sum -c SHA256SUMS
+      - run: python3 -B -m u9.demo
+      - run: python3 -B -O -m u9.demo
+      - run: python3 -B -m unittest -v u9.test_app u9.test_commit_order
+      - run: bash u9/run-linux.sh
